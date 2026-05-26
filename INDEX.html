@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edutech Solution - Responsive Dashboard</title>
+    <style>
+        /* ==========================================================================
+           RESET & BASE STYLES (Mobile-First)
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ==========================================================================
+           FLEXBOX LAYOUT: Header & Navigation
+           ========================================================================== */
+        header {
+            background-color: #1e293b;
+            color: #ffffff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            color: #38bdf8;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* ==========================================================================
+           MAIN CONTENT CONTAINER
+           ========================================================================== */
+        .container {
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-banner h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* ==========================================================================
+           CSS GRID LAYOUT: Responsive Multi-Column Grid
+           ========================================================================== */
+        .grid-layout {
+            display: grid;
+            /* Default: 1 column on mobile devices */
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        /* Card Component using Flexbox internally */
+        .card {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            
+            /* Flexbox inside card to align content vertically */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-header {
+            margin-bottom: 1rem;
+        }
+
+        .card-tag {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .card h3 {
+            color: #1e293b;
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-footer {
+            /* Flexbox to push button and info to opposite sides */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 1rem;
+        }
+
+        .duration {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .btn {
+            background-color: #2563eb;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* ==========================================================================
+           FOOTER
+           ========================================================================== */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        /* ==========================================================================
+           MEDIA QUERIES: Tablet & Desktop Breakpoints
+           ========================================================================== */
+        
+        /* Tablets (min-width: 600px) -> 2 Columns */
+        @media (min-width: 600px) {
+            .grid-layout {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Desktops (min-width: 1024px) -> 3 Columns */
+        @media (min-width: 1024px) {
+            .grid-layout {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>EduTech</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Courses</a></li>
+                <li><a href="#">Tasks</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <section class="welcome-banner">
+            <h2>Welcome Back, Intern!</h2>
+            <p>Task 2: Working with CSS Grid & Flexbox to build responsive interfaces.</p>
+        </section>
+
+        <section class="grid-layout">
+            
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-tag">UI/UX</span>
+                    <h3>Introduction to CSS Grid</h3>
+                </div>
+                <p>Learn how to map out structural layouts, define columns, rows, and master track sizing for multi-dimensional layouts.</p>
+                <div class="card-footer">
+                    <span class="duration">4 hours</span>
+                    <button class="btn">Start</button>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-tag">Frontend</span>
+                    <h3>Flexbox Alignment Basics</h3>
+                </div>
+                <p>Master one-dimensional content alignment. Understand justify-content, align-items, and flexible item distribution.</p>
+                <div class="card-footer">
+                    <span class="duration">3 hours</span>
+                    <button class="btn">Start</button>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-tag">Responsive</span>
+                    <h3>Media Queries & Breakpoints</h3>
+                </div>
+                <p>Discover how to fluidly change column configurations based on user viewport sizes to guarantee a perfect layout on phone, tablet, and PC.</p>
+                <div class="card-footer">
+                    <span class="duration">5 hours</span>
+                    <button class="btn">Start</button>
+                </div>
+            </article>
+
+             <article class="card">
+                <div class="card-header">
+                    <span class="card-tag">Advanced</span>
+                    <h3>Mobile-First Strategies</h3>
+                </div>
+                <p>An essential overview of writing styles for small devices first, using media queries exclusively to scale upwards for performance.</p>
+                <div class="card-footer">
+                    <span class="duration">2 hours</span>
+                    <button class="btn">Start</button>
+                </div>
+            </article>
+
+            <article class="card">
+               <div class="card-header">
+                   <span class="card-tag">Project</span>
+                   <h3>Dashboard Assembly</h3>
+               </div>
+               <p>Combine both Grid and Flexbox mechanics to build an industry-standard responsive app skeleton from absolute scratch.</p>
+               <div class="card-footer">
+                   <span class="duration">6 hours</span>
+                   <button class="btn">Start</button>
+               </div>
+           </article>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Edutech Solution Internship. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
